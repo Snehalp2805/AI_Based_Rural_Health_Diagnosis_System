@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicine Suggestion</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* 🌄 Background */
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+
+    background:url('https://images.unsplash.com/photo-1585435557343-3b092031a831');
+    background-size:cover;
+    background-position:center;
+}
+
+/* 💊 Floating Icons */
+.icon{
+    position:absolute;
+    font-size:28px;
+    color:rgba(255,255,255,0.25);
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+.i1{left:10%; animation-duration:12s;}
+.i2{left:30%; animation-duration:18s;}
+.i3{left:50%; animation-duration:15s;}
+.i4{left:70%; animation-duration:20s;}
+.i5{left:85%; animation-duration:14s;}
+
+/* 💎 Glass Card */
+.container{
+    width:420px;
+    padding:35px;
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.3);
+
+    box-shadow:0 8px 32px rgba(0,0,0,0.25);
+    text-align:center;
+}
+
+/* Heading */
+h2{
+    color:#fff;
+    margin-bottom:20px;
+}
+
+/* Dropdown */
+select{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    margin-bottom:15px;
+    font-size:15px;
+
+    position:relative;
+    overflow:hidden;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#4facfe;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Ripple */
+.ripple{
+    position:absolute;
+    border-radius:50%;
+    transform:scale(0);
+    animation:ripple 0.6s linear;
+    background:rgba(255,255,255,0.6);
+}
+
+@keyframes ripple{
+    to{
+        transform:scale(4);
+        opacity:0;
+    }
+}
+
+/* Result */
+.result{
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.2);
+    color:#fff;
+}
+
+.medicine{
+    font-size:20px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating Icons -->
+<i class="fa-solid fa-pills icon i1"></i>
+<i class="fa-solid fa-capsules icon i2"></i>
+<i class="fa-solid fa-syringe icon i3"></i>
+<i class="fa-solid fa-stethoscope icon i4"></i>
+<i class="fa-solid fa-heart-pulse icon i5"></i>
+
+<div class="container">
+
+<h2>💊 Medicine Suggestion</h2>
+
+<select id="disease" onclick="createRipple(event)">
+<option value="">-- Select Disease --</option>
+
+<option value="fever">Fever</option>
+<option value="cold">Cold</option>
+<option value="headache">Headache</option>
+<option value="cough">Cough</option>
+<option value="diabetes">Diabetes</option>
+<option value="dengue">Dengue</option>
+<option value="covid">COVID-19</option>
+<option value="asthma">Asthma</option>
+<option value="allergy">Allergy</option>
+<option value="acidity">Acidity</option>
+
+</select>
+
+<button onclick="getMedicine(event)">Get Suggestion</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+/* Ripple */
+function createRipple(e){
+    let circle=document.createElement("span");
+    circle.classList.add("ripple");
+
+    let rect=e.currentTarget.getBoundingClientRect();
+
+    circle.style.left=(e.clientX-rect.left)+"px";
+    circle.style.top=(e.clientY-rect.top)+"px";
+
+    e.currentTarget.appendChild(circle);
+
+    setTimeout(()=>circle.remove(),600);
+}
+
+/* Data */
+let data={
+fever:["Paracetamol","Take rest"],
+cold:["Cetirizine","Steam inhalation"],
+headache:["Ibuprofen","Rest"],
+cough:["Benadryl","Warm water"],
+diabetes:["Metformin","Control diet"],
+dengue:["Paracetamol","Drink fluids"],
+covid:["Paracetamol","Isolation"],
+asthma:["Inhaler","Avoid dust"],
+allergy:["Cetirizine","Avoid allergens"],
+acidity:["Omeprazole","Avoid oily food"]
+};
+
+/* Result */
+function getMedicine(e){
+    createRipple(e);
+
+    let d=document.getElementById("disease").value;
+    let o=document.getElementById("output");
+
+    if(d===""){
+        o.innerHTML="Select disease first";
+        return;
+    }
+
+    let info=data[d];
+
+    o.innerHTML=`
+    <div class="result">
+        <h3>${d.toUpperCase()}</h3>
+        <p class="medicine">💊 ${info[0]}</p>
+        <p>💡 ${info[1]}</p>
+    </div>`;
+}
+
+</script>
+
+</body>
+</html>

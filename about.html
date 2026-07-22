@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Project - Rural Health Diagnosis System</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Nunito',sans-serif;
+    }
+
+    body{
+      background:#f4f8f2;
+      overflow-x:hidden;
+      color:#1d2b1f;
+    }
+
+    /* Background Pattern */
+    body::before{
+      content:"";
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:
+        radial-gradient(circle at top left, rgba(108, 191, 86,0.12), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(0, 123, 85,0.10), transparent 35%);
+      z-index:-2;
+    }
+
+    .about-section{
+      width:100%;
+      padding:70px 8%;
+    }
+
+    .about-container{
+      max-width:1200px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:1fr 1.2fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    /* Left Side Image */
+    .about-image{
+      position:relative;
+    }
+
+    .about-image img{
+      width:100%;
+      border-radius:30px;
+      box-shadow:0 15px 35px rgba(0,0,0,0.15);
+      border:8px solid #fff;
+    }
+
+    .image-badge{
+      position:absolute;
+      bottom:20px;
+      left:-20px;
+      background:#2f9d58;
+      color:#fff;
+      padding:18px 25px;
+      border-radius:20px;
+      box-shadow:0 10px 25px rgba(47,157,88,0.3);
+      font-size:15px;
+      font-weight:700;
+      max-width:220px;
+    }
+
+    .image-badge i{
+      margin-right:8px;
+      color:#ffe082;
+    }
+
+    /* Right Side Content */
+    .about-content{
+      background:#ffffff;
+      padding:45px;
+      border-radius:30px;
+      box-shadow:0 15px 40px rgba(0,0,0,0.08);
+      border-top:8px solid #4caf50;
+      position:relative;
+    }
+
+    .small-title{
+      color:#4caf50;
+      font-size:15px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      margin-bottom:12px;
+    }
+
+    .about-content h1{
+      font-size:48px;
+      color:#184c2d;
+      margin-bottom:22px;
+      line-height:1.2;
+    }
+
+    .about-content h1 span{
+      color:#4caf50;
+    }
+
+    .about-content p{
+      font-size:17px;
+      line-height:1.9;
+      color:#55665a;
+      margin-bottom:18px;
+    }
+
+    /* Feature List */
+    .features-title{
+      margin-top:30px;
+      margin-bottom:20px;
+      font-size:28px;
+      color:#1f5b38;
+    }
+
+    .feature-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+      margin-bottom:30px;
+    }
+
+    .feature-box{
+      background:#f5fbf5;
+      border:1px solid #dcefdc;
+      border-left:5px solid #4caf50;
+      border-radius:18px;
+      padding:18px;
+      transition:0.3s ease;
+    }
+
+    .feature-box:hover{
+      transform:translateY(-6px);
+      background:#edf8ed;
+      box-shadow:0 10px 25px rgba(76,175,80,0.15);
+    }
+
+    .feature-box i{
+      font-size:24px;
+      color:#4caf50;
+      margin-bottom:10px;
+    }
+
+    .feature-box h3{
+      font-size:18px;
+      color:#234b33;
+      margin-bottom:8px;
+    }
+
+    .feature-box p{
+      font-size:14px;
+      margin:0;
+      line-height:1.7;
+      color:#607066;
+    }
+
+    /* Objective / Why Project */
+    .info-card{
+      background:linear-gradient(135deg,#eef8ef,#f8fcf7);
+      border:1px solid #d8ebd8;
+      border-radius:22px;
+      padding:22px;
+      margin-top:18px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .info-card::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:6px;
+      height:100%;
+      background:#4caf50;
+    }
+
+    .info-card h2{
+      font-size:22px;
+      color:#215236;
+      margin-bottom:12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .info-card h2 i{
+      color:#4caf50;
+    }
+
+    .info-card p{
+      margin:0;
+      font-size:15px;
+      color:#56685c;
+    }
+
+    /* Responsive */
+    @media(max-width:950px){
+      .about-container{
+        grid-template-columns:1fr;
+      }
+
+      .about-content{
+        padding:35px 25px;
+      }
+
+      .about-content h1{
+        font-size:38px;
+      }
+
+      .feature-grid{
+        grid-template-columns:1fr;
+      }
+
+      .image-badge{
+        left:15px;
+      }
+    }
+
+    @media(max-width:600px){
+      .about-section{
+        padding:50px 5%;
+      }
+
+      .about-content h1{
+        font-size:30px;
+      }
+
+      .about-content p{
+        font-size:15px;
+      }
+
+      .features-title{
+        font-size:24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="about-section">
+    <div class="about-container">
+
+      <div class="about-image">
+        <img src="image3.jpeg" alt="Rural Healthcare">
+        <img src="image2.jpeg" alt="Rural Healthcare">
+        <img src="image1.jpeg" alt="Rural Healthcare">
+
+
+        <div class="image-badge">
+          <i class="fas fa-heartbeat"></i>
+          Bringing Smart Healthcare to Every Village
+        </div>
+      </div>
+
+      <div class="about-content">
+
+        <div class="small-title">About Project</div>
+
+        <h1>Rural Health <span>Diagnosis System</span></h1>
+
+        <p>
+          The Rural Health Diagnosis System is an AI-powered healthcare platform designed to provide quick and accurate disease prediction based on user symptoms.
+        </p>
+
+        <p>
+          The project aims to help people, especially in rural areas, where access to doctors and hospitals may be limited.
+        </p>
+
+        <p>
+          Using Artificial Intelligence and Machine Learning, the system analyzes the symptoms entered by the user and predicts possible diseases within seconds. It also provides precautionary measures, health tips, and suggestions for further medical consultation.
+        </p>
+
+        <h2 class="features-title">Key Features</h2>
+
+        <div class="feature-grid">
+
+          <div class="feature-box">
+            <i class="fas fa-stethoscope"></i>
+            <h3>Disease Prediction</h3>
+            <p>Symptom-based disease prediction using AI technology.</p>
+          </div>
+
+          <div class="feature-box">
+            <i class="fas fa-robot"></i>
+            <h3>AI Health Chatbot</h3>
+            <p>Provides instant answers and healthcare guidance.</p>
+          </div>
+
+          <div class="feature-box">
+            <i class="fas fa-notes-medical"></i>
+            <h3>Health Suggestions</h3>
+            <p>Instant precautions and medical recommendations.</p>
+          </div>
+
+          <div class="feature-box">
+            <i class="fas fa-users"></i>
+            <h3>Rural Support</h3>
+            <p>Specially created for villages and remote communities.</p>
+          </div>
+
+        </div>
+
+        <div class="info-card">
+          <h2><i class="fas fa-bullseye"></i> Project Objective</h2>
+          <p>
+            The main objective of this project is to make healthcare accessible, affordable, and available anytime for everyone, especially for people living in villages and remote locations.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h2><i class="fas fa-lightbulb"></i> Why This Project?</h2>
+          <p>
+            Many rural areas do not have immediate access to hospitals or medical experts. This system acts as a virtual assistant that helps users understand their health condition and guides them toward the right treatment at the right time.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

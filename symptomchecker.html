@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Symptom Checker</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(135deg, #dbeafe, #f0fdf4);
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 600px;
+  margin: 60px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  color: #1e3a8a;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.grid label {
+  background: #eef2ff;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #22c55e;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.result {
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 10px;
+  display: none;
+}
+
+.low { background: #dcfce7; border-left: 6px solid green; }
+.medium { background: #fef9c3; border-left: 6px solid orange; }
+.high { background: #fee2e2; border-left: 6px solid red; }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2> Symptom Checker</h2>
+
+  <form id="form">
+
+    <div class="grid">
+      <label><input type="checkbox" name="fever"> Fever</label>
+      <label><input type="checkbox" name="cough"> Cough</label>
+      <label><input type="checkbox" name="headache"> Headache</label>
+      <label><input type="checkbox" name="fatigue"> Fatigue</label>
+      <label><input type="checkbox" name="nausea"> Nausea</label>
+      <label><input type="checkbox" name="vomiting"> Vomiting</label>
+      <label><input type="checkbox" name="bodypain"> Body Pain</label>
+      <label><input type="checkbox" name="chills"> Chills</label>
+      <label><input type="checkbox" name="sore_throat"> Sore Throat</label>
+      <label><input type="checkbox" name="dizziness"> Dizziness</label>
+    </div>
+
+    <button type="submit">Predict Disease</button>
+  </form>
+
+  <div id="result" class="result"></div>
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const formData = new FormData(this);
+
+  const res = await fetch("http://127.0.0.1:5000/predict", {
+    method: "POST",
+    body: formData
+  });
+
+  const data = await res.json();
+
+  let box = document.getElementById("result");
+  box.style.display = "block";
+
+  box.className = "result " + data.risk.toLowerCase();
+
+  box.innerHTML = `
+    <h3>Result</h3>
+    <p><b>Disease:</b> ${data.disease}</p>
+    <p><b>Risk:</b> ${data.risk}</p>
+    <p>${data.description}</p>
+    <p><b>Precaution:</b> ${data.precaution}</p>
+  `;
+});
+</script>
+
+</body>
+</html>

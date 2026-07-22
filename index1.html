@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Rural Health Diagnosis System</title>
+
+<style>
+  /* Reset */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #e9f0fa;
+    color: #1a2d5a;
+    line-height: 1.5;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Header & Nav */
+  header {
+    background: #1a2d5a;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  header h1 {
+    font-weight: 700;
+    font-size: 22px;
+    margin: 0;
+  }
+  nav {
+    display: flex;
+    gap: 24px;
+    font-weight: 600;
+    font-size: 16px;
+  }
+  nav a {
+    color: #d7dbff;
+    padding: 8px 4px;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+  nav a:hover,
+  nav a.active {
+    border-bottom: 3px solid #61bb46;
+    color: #61bb46;
+  }
+
+  /* Main Section */
+  main {
+    max-width: 1100px;
+    margin: 40px auto 80px auto;
+    padding: 0 20px;
+  }
+
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 60px;
+  }
+  .hero-text {
+    flex: 1 1 400px;
+  }
+  .hero-text h2 {
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+  }
+  .hero-text h2 .highlight {
+    color: #61bb46;
+  }
+  .hero-text p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    color: #364a7a;
+  }
+  .btn-primary {
+    background-color: #61bb46;
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 14px 28px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .btn-primary:hover {
+    background-color: #4d8c36;
+  }
+  .hero-image {
+    flex: 1 1 400px;
+  }
+  .hero-image img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Features Section */
+  .features {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 60px;
+  }
+  .feature-card {
+    background: white;
+    box-shadow: 0 3px 8px rgb(0 0 0 / 0.1);
+    border-radius: 12px;
+    flex: 1 1 280px;
+    padding: 25px;
+    text-align: center;
+    transition: box-shadow 0.3s ease;
+  }
+  .feature-card:hover {
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+  }
+  .feature-card img {
+    width: 70px;
+    margin-bottom: 15px;
+  }
+  .feature-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+  }
+  .feature-card p {
+    color: #5a6a93;
+    font-size: 0.95rem;
+  }
+
+  /* How It Works Section */
+  .how-it-works {
+    background: #f7f9fc;
+    padding: 40px 25px;
+    border-radius: 12px;
+    margin-bottom: 60px;
+  }
+  .how-it-works h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+    color: #1a2d5a;
+  }
+  .steps {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+  }
+  .step {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 12px;
+    width: 200px;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 0.1);
+    text-align: center;
+    font-weight: 600;
+    color: #1a2d5a;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .step-icon {
+    font-size: 28px;
+    color: #61bb46;
+  }
+  .step p {
+    font-weight: normal;
+    color: #5a6a93;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  .btn-secondary {
+    display: block;
+    margin: 0 auto;
+    background-color: #1a2d5a;
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 12px 36px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: fit-content;
+  }
+  .btn-secondary:hover {
+    background-color: #0d1a35;
+  }
+
+  /* Chatbot Section */
+  .chatbot-section {
+    max-width: 900px;
+    margin: 0 auto 80px auto;
+    padding: 0 20px;
+    color: #1a2d5a;
+  }
+  .chatbot-section h3 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+  }
+  .chatbot-section p {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #3d4f7f;
+    font-size: 1rem;
+  }
+
+  /* Footer */
+  footer {
+    background: #1a2d5a;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero {
+      flex-direction: column;
+    }
+    .features {
+      flex-direction: column;
+      align-items: center;
+    }
+    .steps {
+      flex-direction: column;
+      align-items: center;
+    }
+    .feature-card, .step {
+      width: 100%;
+      max-width: 350px;
+    }
+  }
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.checkbox-grid label {
+  background: #f0f4ff;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.predict-btn {
+  background: #61bb46;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.result-card {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #ffffff;
+}
+</style>
+
+<!-- Icons from https://icons8.com or similar can be replaced as needed -->
+
+</head>
+<body>
+
+<header>
+  <h1>AI Rural Health Diagnosis System</h1>
+  <nav>
+    <a href="#" class="active">Home</a>
+    <a href="login.html">Login</a>
+    <a href="medicine.html">Medicine suggestion</a>
+    <a href="index.html">AI Health Chatbot</a>
+    <a href="about.html">About Project</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  
+  </h2 id="welcome-user"></h2>
+  
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Check Your Health with <span class="highlight">AI Assistance</span></h2>
+      <p>Your Health, Our Smart AI Care. Describe your symptoms and unlock instant disease prediction, personalized safety tips, and trusted medical guidance in seconds. Empowering rural communities with fast, accurate, and accessible healthcare—anytime, anywhere.</p>
+      
+    </div>
+    <div class="hero-image">
+      <img src="Hero1.png" alt="Doctor with AI screen" />
+    </div>
+  </section>
+
+  <!-- Key Features -->
+  <section class="features" aria-label="Key Features">
+    <div class="feature-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3081/3081975.png" alt="Brain AI Icon" />
+      <h3>AI Disease Prediction</h3>
+      <p>Enter your symptoms, and our AI predicts possible diseases.</p>
+    </div>
+    <div class="feature-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" alt="Chatbot Icon" />
+      <a href="index.html"> <h3>AI Health Chatbot</h3></a>
+      <p>Ask health-related questions and get instant advice from our chatbot.</p>
+    </div>
+    <div class="feature-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/929/929464.png" alt="Precaution Icon" />
+      <h3>Precaution Tips</h3>
+      <p>Receive basic health precautions based on your symptoms.</p>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works" aria-label="How It Works">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">🔍</div>
+        <strong>Enter Symptoms</strong>
+        <p>Input your symptoms into the system.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">⚙️</div>
+        <strong>AI Analysis</strong>
+        <p>Our AI model analyses the symptoms data.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">🩺</div>
+        <strong>Get Prediction</strong>
+        <p>View the predicted disease based on your symptoms.</p>
+      </div>
+    </div>
+    
+  <a href="symptomchecker.html">
+  <button class="btn-secondary">Start Symptom Check</button>
+</a>
+
+
+  <!-- Chatbot Section -->
+  <section class="chatbot-section" aria-label="Consult AI Health Chatbot">
+    <h3>Consult Our AI Health Chatbot</h3>
+    <p>Ask health questions and get instant, helpful advice from our AI-powered chatbot.</p>
+    
+  </section>
+</main>
+
+<footer>
+  AI Rural Health Diagnosis System <br />
+  MCA Project – 2026 <br />
+  Developed By: <br/>Neha Patil<br/>Rakshita Patil<br>Shrushti Pawar<br/>Snehal Phad
+  
+</footer>
+<script>
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name");
+
+if (name) {
+    document.getElementById("welcome-user").innerText = "Welcome, " + name;
+}
+</script>
+</body>
+</html>

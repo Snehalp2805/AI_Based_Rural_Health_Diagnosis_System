@@ -1,0 +1,31 @@
+fever,cough,headache,vomiting,bodypain,chills,sore_throat,dizziness,disease,risk,description,precaution
+1,1,1,0,1,0,1,0,Flu,Medium,Viral infection causing fever and cough,Take rest and drink fluids
+0,1,0,0,0,0,1,0,Common Cold,Low,Mild respiratory infection,Drink warm fluids
+1,0,1,1,0,0,0,1,Migraine,Low,Severe headache with nausea,Avoid stress and rest
+1,1,0,1,1,1,0,0,Dengue,High,High fever with severe body pain,Consult doctor immediately
+1,1,0,0,1,1,0,0,Malaria,High,Fever with chills and sweating,Take proper medication
+1,0,1,0,1,0,0,0,Typhoid,High,Bacterial infection causing fever,Consult doctor
+0,1,0,0,0,0,1,0,Bronchitis,Medium,Inflammation of bronchial tubes,Avoid cold exposure
+1,1,1,0,1,0,0,0,COVID-19,High,Viral infection affecting lungs,Isolate and consult doctor
+0,0,1,1,0,0,0,1,Vertigo,Low,Dizziness due to inner ear issue,Avoid sudden movements
+0,0,1,1,0,0,0,0,Food Poisoning,Medium,Illness due to contaminated food,Stay hydrated
+1,1,0,0,0,0,1,0,Sinusitis,Medium,Sinus infection causing pressure,Steam inhalation
+0,0,1,0,1,0,0,0,Muscle Strain,Low,Pain due to muscle injury,Rest affected area
+1,1,1,0,1,0,1,0,Pneumonia,High,Lung infection causing breathing issues,Seek medical help
+0,1,0,0,0,0,1,0,Asthma,Medium,Breathing difficulty due to airway issue,Use inhaler
+0,0,1,0,0,0,0,1,Anemia,Low,Low hemoglobin causing weakness,Take iron-rich diet
+1,0,1,1,0,0,0,0,Gastroenteritis,Medium,Stomach infection causing vomiting,Drink ORS
+0,0,1,0,1,0,0,0,Arthritis,Medium,Joint inflammation causing pain,Exercise regularly
+1,1,0,0,1,1,0,0,Chikungunya,High,Viral disease with joint pain,Consult doctor
+0,0,1,0,0,0,0,1,Dehydration,Low,Lack of fluids in body,Drink water
+1,1,1,0,1,0,0,0,Tuberculosis,High,Bacterial lung infection,Long-term treatment needed
+0,1,0,0,0,0,1,0,Laryngitis,Low,Inflammation of voice box,Rest voice
+1,0,1,1,0,0,0,1,Brain Tumor,High,Abnormal growth in brain,Immediate diagnosis needed
+0,0,1,0,1,0,0,0,Back Pain,Low,Pain in back muscles,Maintain posture
+1,1,0,0,1,1,0,0,Sepsis,High,Serious body infection,Emergency care needed
+0,1,0,0,0,0,1,0,Tonsillitis,Medium,Throat infection causing pain,Gargle warm water
+1,0,1,0,1,0,0,0,Hypertension,Medium,High blood pressure,Reduce salt intake
+0,0,1,1,0,0,0,1,Epilepsy,High,Neurological disorder causing seizures,Consult neurologist
+1,1,0,0,1,1,0,0,Leptospirosis,High,Bacterial infection from water,Seek treatment
+0,0,1,0,0,0,0,1,Stress,Low,Mental pressure causing headache,Relaxation techniques
+1,1,1,0,1,0,1,0,Allergy,Low,Immune response to allergens,Avoid triggers

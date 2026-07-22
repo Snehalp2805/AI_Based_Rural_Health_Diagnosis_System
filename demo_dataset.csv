@@ -1,0 +1,11 @@
+fever,cough,headache,vomiting,bodypain,chills,sore_throat,dizziness,fatigue,nausea,disease
+1,1,1,0,1,1,0,0,1,0,Flu
+1,1,0,0,0,0,1,0,0,0,Common Cold
+1,0,1,1,1,1,0,1,1,1,Dengue
+1,0,0,0,1,1,0,0,1,0,Malaria
+0,0,1,0,0,0,0,1,1,0,Migraine
+0,1,0,0,0,0,1,0,0,0,Throat Infection
+1,1,1,0,1,0,0,0,1,0,COVID-19
+1,1,0,0,1,0,0,0,1,0,Pneumonia
+0,1,0,0,0,0,1,0,0,0,Sinusitis
+1,0,1,1,1,1,0,1,1,1,Food Poisoning

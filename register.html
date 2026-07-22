@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Health Diagnosis - Register</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#709898,#191e1f);
+}
+
+.container{
+  display:flex;
+  width:1200px;
+  background:#fff;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.left{
+  width:50%;
+  background:url('AI-powered healthcare for rural communities.png') center/cover no-repeat;
+  position:relative;
+}
+
+.left::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.4);
+}
+
+.left-text{
+  position:absolute;
+  bottom:30px;
+  left:20px;
+  color:#fff;
+  z-index:2;
+}
+
+.left-text h2{font-size:28px;}
+.left-text p{font-size:14px;margin-top:5px;}
+
+.right{
+  width:50%;
+  padding:30px;
+}
+
+.right h2{
+  text-align:center;
+  margin-bottom:20px;
+  color:#333;
+}
+
+.row{display:flex;gap:10px;}
+
+.input-group{
+  margin-bottom:12px;
+  flex:1;
+}
+
+.input-group label{
+  font-size:13px;
+  color:#555;
+}
+
+.input-group input, select{
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  background:#2f5d62;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{background:#1b3a3f;}
+
+.footer{
+  text-align:center;
+  margin-top:10px;
+  font-size:14px;
+}
+
+.footer a{
+  color:#007bff;
+  text-decoration:none;
+}
+
+.error{color:red;font-size:11px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="left">
+    <div class="left-text">
+      <h2>AI Health Diagnosis</h2>
+      <p>Smart healthcare system for rural areas</p>
+    </div>
+  </div>
+
+  <div class="right">
+    <h2>Create Your Account</h2>
+
+    <!-- ✅ FIXED FORM -->
+    <form id="form" action="register.php" method="POST">
+
+      <div class="row">
+        <div class="input-group">
+          <label>First Name</label>
+          <input type="text" name="first_name" required>
+        </div>
+        <div class="input-group">
+          <label>Last Name</label>
+          <input type="text" name="last_name" required>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" name="email" id="email" required>
+        <div class="error" id="emailError"></div>
+      </div>
+
+      <div class="input-group">
+        <label>Phone Number</label>
+        <input type="text" name="phone" id="phone" placeholder="Enter 10 digit number" required>
+        <div class="error" id="phoneError"></div>
+      </div>
+
+      <div class="input-group">
+        <label>Gender</label>
+        <select name="gender" required>
+          <option value="">Select</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" name="password" id="password" required>
+        </div>
+        <div class="input-group">
+          <label>Confirm Password</label>
+          <input type="password" name="confirm_password" id="confirm" required>
+        </div>
+      </div>
+
+      <div class="error" id="passError"></div>
+
+      <button type="submit">Register Now</button>
+
+      <div class="footer">
+        Already have an account? <a href="login.html">Login</a>
+      </div>
+
+    </form>
+  </div>
+
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit",function(e){
+
+  let email=document.getElementById("email").value;
+  let phone=document.getElementById("phone").value;
+  let pass=document.getElementById("password").value;
+  let confirm=document.getElementById("confirm").value;
+
+  let emailError=document.getElementById("emailError");
+  let phoneError=document.getElementById("phoneError");
+  let passError=document.getElementById("passError");
+
+  emailError.innerHTML="";
+  phoneError.innerHTML="";
+  passError.innerHTML="";
+
+  let valid=true;
+
+  if(!email.match(/^[^ ]+@[^ ]+\.[a-z]{2,3}$/)){
+    emailError.innerHTML="Invalid Email";
+    valid=false;
+  }
+
+  if(!phone.match(/^[0-9]{10}$/)){
+    phoneError.innerHTML="Phone must be 10 digits";
+    valid=false;
+  }
+
+  if(pass!==confirm){
+    passError.innerHTML="Passwords do not match";
+    valid=false;
+  }
+
+  // ✅ ONLY BLOCK IF INVALID
+  if(!valid){
+    e.preventDefault();
+  }
+});
+</script>
+
+</body>
+</html>

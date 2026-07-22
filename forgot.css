@@ -1,0 +1,51 @@
+
+    /*height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient();
+    font-family:Arial;*/
+    body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    /* Background image same as design */
+    background: linear-gradient(rgba(15,23,42,0.7), rgba(37,99,235,0.7)),
+                url('forgot-bg.png');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    width:350px;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#2a5298;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1e3c72;
+}
